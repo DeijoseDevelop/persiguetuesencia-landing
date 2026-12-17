@@ -19,6 +19,29 @@ npm run check      # validación del proyecto
 npm run typecheck  # typecheck estricto
 ```
 
+## Deploy en Vercel
+
+El sitio es 100% estático (SSG) — `vercel.json` ya le dice a Vercel exactamente
+cómo compilarlo:
+
+- **install**: `bun install` (hay `bun.lock` en el repo)
+- **build**: `bun run build` → `elur-kit build`
+- **output**: `dist/`
+- Los assets hasheados de `/_elur/` se sirven con `Cache-Control: immutable` (1 año).
+
+Pasos: importar el repo en vercel.com → New Project → no hace falta tocar nada,
+la configuración se lee del repo. Cada push a `main` (incluidas las ediciones de
+contenido desde la web de GitHub) dispara un deploy automático en ~1 minuto.
+
+Notas:
+
+- Si alguna vez falla porque `bun` no está disponible en el build image, cambia
+  en `vercel.json` los comandos a `npm install` / `npm run build` — funcionan igual.
+- El adapter `@elurjs/kit/adapters/vercel` NO se usa: es para apps con SSR
+  serverless, y este sitio es estático puro.
+- El dominio `persiguetuesencia.com` se apunta en Vercel → Settings → Domains
+  cuando se dé de baja WordPress.
+
 ## Contenido editable en markdown
 
 **Todo el texto del sitio vive en `src/content/` como archivos markdown** —
