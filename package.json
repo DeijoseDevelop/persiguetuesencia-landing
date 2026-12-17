@@ -1,0 +1,29 @@
+{
+  "name": "persiguetuesencia",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "elur-kit build",
+    "preview": "elur-kit preview",
+    "start": "elur-kit start",
+    "check": "elur-kit check",
+    "routes": "elur-kit routes",
+    "doctor": "elur-kit doctor",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@elurjs/core": "4.1.0",
+    "@elurjs/kit": "2.7.0",
+    "marked": "18.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

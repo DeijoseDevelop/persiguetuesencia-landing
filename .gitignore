@@ -1,0 +1,7 @@
+node_modules
+dist
+.nix-js
+*.log
+.env
+.DS_Store
+.elur

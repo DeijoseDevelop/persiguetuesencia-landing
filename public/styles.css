@@ -1,0 +1,1608 @@
+/* ============================================================
+   Persigue Tu Esencia — sistema de diseño
+   Concepto: la landing montada como un documental.
+   Negro cinematográfico + dorado de marca (#E2B21D)
+   Anton (display) / Montserrat (texto)
+   ============================================================ */
+
+:root {
+  --negro: #000000;
+  --carbon: #0d0d0d;
+  --carbon-2: #161616;
+  --dorado: #e2b21d;
+  --dorado-oscuro: #c79918;
+  --dorado-suave: rgba(226, 178, 29, 0.14);
+  --rec: #e5484d;
+  --papel: #ffffff;
+  --humo: #f7f6f1;
+  --gris: #6f6f6f;
+  --gris-claro: #b2b2b2;
+  --linea-clara: rgba(0, 0, 0, 0.12);
+  --linea-oscura: rgba(255, 255, 255, 0.13);
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Montserrat", "Helvetica Neue", sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+  --ancho: 1180px;
+  --ancho-texto: 62ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Sin scroll-behavior global: el router ya aplica scroll suave explícito en
+   las anclas; un valor global convierte su scrollTo(0,0) de reseteo en una
+   animación que se cancela con el cambio de layout al navegar entre páginas. */
+html {
+  scroll-padding-top: 4.75rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--gris);
+  background: var(--negro);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+/* ---------- Grano de cine (fijo, muy sutil) ---------- */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Tipografía ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  margin: 0 0 1.5rem;
+}
+
+h1 {
+  font-size: clamp(2.9rem, 7vw, 5.4rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 5vw, 3.9rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+h4 {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1.25rem;
+  max-width: var(--ancho-texto);
+}
+
+strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.seccion--negra strong,
+.seccion--carbon strong,
+.hero strong,
+.proximamente strong {
+  color: var(--papel);
+}
+
+/* ---------- Layout ---------- */
+
+.contenedor {
+  width: min(var(--ancho), 100% - 3rem);
+  margin-inline: auto;
+}
+
+.seccion {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.seccion--negra {
+  background: var(--negro);
+  color: var(--gris-claro);
+}
+
+.seccion--negra h1,
+.seccion--negra h2,
+.seccion--negra h3,
+.seccion--negra h4 {
+  color: var(--papel);
+}
+
+.seccion--carbon {
+  background: var(--carbon);
+  color: var(--gris-claro);
+}
+
+.seccion--carbon h2,
+.seccion--carbon h3,
+.seccion--carbon h4 {
+  color: var(--papel);
+}
+
+.seccion--papel {
+  background: var(--papel);
+  color: var(--gris);
+}
+
+.seccion--papel h2,
+.seccion--papel h3,
+.seccion--papel h4 {
+  color: var(--negro);
+}
+
+.seccion--humo {
+  background: var(--humo);
+  color: var(--gris);
+}
+
+.seccion--humo h2,
+.seccion--humo h3,
+.seccion--humo h4 {
+  color: var(--negro);
+}
+
+.seccion--dorada {
+  background: var(--dorado);
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.seccion--dorada h2,
+.seccion--dorada h3 {
+  color: var(--negro);
+}
+
+.centrada {
+  text-align: center;
+}
+
+.centrada p {
+  margin-inline: auto;
+}
+
+/* ---------- Timecode (ventana burn-in) ---------- */
+
+.tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem 0.38rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  margin-bottom: 1.6rem;
+  line-height: 1;
+}
+
+.tc::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dorado);
+  flex: none;
+}
+
+.seccion--negra .tc,
+.seccion--carbon .tc,
+.hero .tc,
+.proximamente .tc,
+.contacto .tc {
+  color: var(--dorado);
+  border-color: rgba(226, 178, 29, 0.5);
+}
+
+.seccion--papel .tc,
+.seccion--humo .tc {
+  color: var(--negro);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.tc--fin::before {
+  background: var(--rec);
+}
+
+/* ---------- Marca de borde de película (edge print 35mm) ---------- */
+
+.borde-film {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(226, 178, 29, 0.34);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1280px) {
+  .borde-film {
+    display: none;
+  }
+}
+
+/* ---------- Regla dorada ---------- */
+
+.regla {
+  width: 3.5rem;
+  height: 4px;
+  background: var(--dorado);
+  border: 0;
+  margin: 0 0 1.9rem;
+}
+
+.centrada .regla {
+  margin-inline: auto;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1.05rem 2.3rem;
+  border-radius: 2px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.btn--dorado {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.btn--dorado:hover {
+  background: var(--dorado-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(226, 178, 29, 0.28);
+}
+
+.btn--negro {
+  background: var(--negro);
+  color: var(--dorado);
+}
+
+.btn--negro:hover {
+  background: var(--carbon-2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.btn--linea {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+.btn--linea:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  transform: translateY(-2px);
+}
+
+.btn-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-grupo--centro {
+  justify-content: center;
+}
+
+.btn--linea-negro {
+  background: transparent;
+  border-color: var(--negro);
+  color: var(--negro);
+}
+
+.btn--linea-negro:hover {
+  background: var(--negro);
+  color: var(--dorado);
+  transform: translateY(-2px);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linea-oscura);
+}
+
+.site-header .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  gap: 1rem;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: 2.4rem;
+}
+
+.brand-word {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--papel);
+  font-size: 1.02rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  line-height: 1;
+  transition: letter-spacing 320ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.brand:hover .brand-word {
+  letter-spacing: 0.2em;
+}
+
+.brand-word em {
+  font-style: normal;
+  color: var(--dorado);
+}
+
+/* Monograma "Pte": oculto en reposo, reemplaza al wordmark al hacer scroll.
+   Nunca son visibles a la vez (arquitectura de marca correcta). */
+.brand-mark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 64px;
+  height: auto;
+  transform: translateY(-38%) scale(0.9);
+  opacity: 0;
+  transition: opacity 300ms ease, transform 300ms ease;
+  pointer-events: none;
+}
+
+html.scrolled .brand-word {
+  opacity: 0;
+  transform: translateY(-0.35rem);
+  letter-spacing: 0.26em;
+}
+
+html.scrolled .brand-mark {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.nav-desktop {
+  display: flex;
+  gap: 2.1rem;
+}
+
+.nav-desktop a {
+  position: relative;
+  color: var(--gris-claro);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-block: 0.4rem;
+  transition: color 160ms ease, letter-spacing 280ms ease;
+}
+
+.nav-desktop a:hover {
+  letter-spacing: 0.2em;
+}
+
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.nav-desktop a:hover {
+  color: var(--dorado);
+}
+
+.nav-desktop a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Navegación móvil (isla) ---------- */
+
+.movil-nav {
+  display: none;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--linea-oscura);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--dorado);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.movil-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--negro);
+  border-bottom: 1px solid var(--dorado);
+  padding: 1rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.movil-panel a {
+  color: var(--papel);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--linea-oscura);
+}
+
+.movil-panel a:last-child {
+  border-bottom: 0;
+}
+
+.movil-panel a:hover {
+  color: var(--dorado);
+}
+
+@media (max-width: 1060px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .movil-nav {
+    display: block;
+  }
+}
+
+@media (min-width: 1061px) and (max-width: 1240px) {
+  .nav-desktop {
+    gap: 1.4rem;
+  }
+
+  .nav-desktop a {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-desktop a:hover {
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- Hero cinematográfico ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 4.5rem);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(226, 178, 29, 0.17), transparent 62%),
+    radial-gradient(ellipse 60% 40% at 50% 108%, rgba(226, 178, 29, 0.07), transparent 60%),
+    var(--negro);
+  color: var(--gris-claro);
+  text-align: center;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(3.5rem, 7vw, 5rem);
+  overflow: hidden;
+}
+
+.hero-presenta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gris-claro);
+  margin-bottom: 1.6rem;
+}
+
+.hero-presenta b {
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0 0 clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 0.94;
+}
+
+.hero-doc {
+  display: block;
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.5em;
+  color: var(--gris-claro);
+  margin-bottom: 0.7rem;
+}
+
+.hero-titulo {
+  display: block;
+  font-size: clamp(3.2rem, 10.5vw, 8.2rem);
+  color: var(--dorado);
+  text-shadow: 0 0 90px rgba(226, 178, 29, 0.3);
+}
+
+/* Marco visor de cámara */
+.hero-video {
+  position: relative;
+  width: min(900px, 100%);
+  margin: 0 auto clamp(2rem, 4vw, 2.8rem);
+  background: var(--carbon);
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.75);
+}
+
+.hero-video::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%;
+}
+
+.hero-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.visor-esquina {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.visor-esquina--tl {
+  top: -12px;
+  left: -12px;
+  border-top: 2px solid var(--dorado);
+  border-left: 2px solid var(--dorado);
+}
+
+.visor-esquina--tr {
+  top: -12px;
+  right: -12px;
+  border-top: 2px solid var(--dorado);
+  border-right: 2px solid var(--dorado);
+}
+
+.visor-esquina--bl {
+  bottom: -12px;
+  left: -12px;
+  border-bottom: 2px solid var(--dorado);
+  border-left: 2px solid var(--dorado);
+}
+
+.visor-esquina--br {
+  bottom: -12px;
+  right: -12px;
+  border-bottom: 2px solid var(--dorado);
+  border-right: 2px solid var(--dorado);
+}
+
+.visor-meta {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.22em;
+  color: var(--papel);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.visor-rec {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rec);
+  box-shadow: 0 0 10px rgba(229, 72, 77, 0.9);
+  animation: rec-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes rec-pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.visor-lugar {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  z-index: 2;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.hero-desc {
+  margin-inline: auto;
+  font-size: 1.08rem;
+  max-width: 58ch;
+}
+
+.hero .btn-grupo {
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+
+/* ---------- Ticker dorado ---------- */
+
+.ticker {
+  background: var(--dorado);
+  color: var(--negro);
+  overflow: hidden;
+  padding-block: 0.8rem;
+  border-block: 2px solid var(--negro);
+}
+
+.ticker-pista {
+  display: flex;
+  width: max-content;
+  animation: ticker-mov 36s linear infinite;
+}
+
+.ticker-serie {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.ticker-serie span {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  padding-inline: 1.4rem;
+}
+
+.ticker-serie i {
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+@keyframes ticker-mov {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Capítulos partidos (imagen + texto) ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.split--invertida {
+  grid-template-columns: 1fr 1.08fr;
+}
+
+.split--invertida .split-media {
+  order: 2;
+}
+
+.split-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Grado de color unificado: todas las fotos comparten una misma LUT cálida */
+.split-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(226, 178, 29, 0.08),
+    transparent 42%,
+    rgba(0, 0, 0, 0.14)
+  );
+  mix-blend-mode: overlay;
+}
+
+.split-media img {
+  width: 100%;
+  border-radius: 0;
+  filter: saturate(0.84) contrast(1.06) brightness(0.98);
+  animation: ken-burns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+/* Letterbox: recorte panorámico 2.39:1 tipo cine */
+.split-media.letterbox {
+  aspect-ratio: 2.39 / 1;
+}
+
+.split-media.letterbox img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Retratos sin recorte panorámico */
+.split-media--retrato {
+  max-width: 420px;
+}
+
+.seccion--negra .split-media,
+.seccion--carbon .split-media {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Marco fotograma: fila de perforaciones de cine sobre la imagen */
+.fotograma {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 0 0 2px 2px;
+}
+
+.fotograma i {
+  width: 14px;
+  height: 9px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (max-width: 860px) {
+  .split,
+  .split--invertida {
+    grid-template-columns: 1fr;
+  }
+
+  .split--invertida .split-media {
+    order: 0;
+  }
+}
+
+/* ---------- Sobre Denís ---------- */
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 430px) 1fr;
+  gap: clamp(2.8rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.sobre-foto {
+  position: relative;
+  z-index: 0;
+}
+
+.sobre-foto img {
+  width: 100%;
+  border-radius: 2px;
+  border: 1px solid rgba(226, 178, 29, 0.35);
+  filter: saturate(0.84) contrast(1.06) brightness(0.98);
+}
+
+.sobre-foto::after {
+  content: "";
+  position: absolute;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  border: 2px solid var(--dorado);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.sobre-cita {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--dorado);
+  margin: 1.8rem 0;
+  max-width: 30ch;
+}
+
+@media (max-width: 860px) {
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-foto {
+    max-width: 400px;
+  }
+}
+
+/* ---------- Tarjetas de historias (fotogramas de video) ---------- */
+
+.historias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+
+.historia-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--negro);
+  border-radius: 3px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.historia-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dorado);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.3);
+}
+
+.historia-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.historia-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.84) contrast(1.06) brightness(0.98);
+  transition: transform 400ms ease;
+}
+
+.historia-card:hover .historia-thumb img {
+  transform: scale(1.06);
+}
+
+.historia-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 60%);
+  transition: background 200ms ease;
+}
+
+.historia-play svg {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 200ms ease;
+}
+
+.historia-card:hover .historia-play svg {
+  transform: scale(1.14);
+}
+
+.historia-tc {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-size: 0.64rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  color: var(--papel);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 0.28rem 0.55rem;
+  border-radius: 2px;
+  backdrop-filter: blur(3px);
+}
+
+.historia-body {
+  padding: 1.35rem 1.4rem 1.5rem;
+}
+
+.historia-body h4 {
+  color: var(--papel);
+  font-size: 1.06rem;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+  transition: color 160ms ease;
+}
+
+.historia-card:hover .historia-body h4 {
+  color: var(--dorado);
+}
+
+.historia-body p {
+  font-size: 0.9rem;
+  color: var(--gris-claro);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Próximamente (largometraje) ---------- */
+
+.proximamente {
+  position: relative;
+  color: var(--gris-claro);
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(226, 178, 29, 0.1), transparent 60%),
+    var(--negro);
+  overflow: hidden;
+}
+
+.proximamente h2 {
+  color: var(--dorado);
+  font-size: clamp(3rem, 7.5vw, 5.8rem);
+  margin-bottom: 1rem;
+}
+
+.proximamente .split-media img {
+  border: 1px solid rgba(226, 178, 29, 0.3);
+}
+
+/* ---------- Economías / emprendedores ---------- */
+
+.economia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+
+.economia-card {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--linea-clara);
+  border-radius: 2px;
+  padding: 2rem 1.8rem 1.9rem;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.economia-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--dorado);
+}
+
+.economia-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+}
+
+.economia-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--dorado);
+  display: block;
+  margin-bottom: 1.1rem;
+}
+
+.economia-card h4 {
+  color: var(--negro);
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.economia-card p {
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+/* ---------- FAQ (isla acordeón) ---------- */
+
+.faq-list {
+  max-width: 820px;
+  margin-inline: auto;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--linea-clara);
+}
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: none;
+  border: 0;
+  padding: 1.45rem 0.25rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--negro);
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.faq-q:hover {
+  color: var(--dorado-oscuro);
+}
+
+.faq-icon {
+  flex: none;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--dorado);
+  transition: transform 180ms ease;
+}
+
+.faq-q[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  padding: 0 0.25rem 1.55rem;
+}
+
+.faq-a p {
+  margin: 0;
+}
+
+/* ---------- Banner dorado ---------- */
+
+.banner-dorado h2 {
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Testimonios ---------- */
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+
+.testimonio {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--linea-clara);
+  border-radius: 2px;
+  padding: 2.2rem 2rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.testimonio blockquote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.testimonio blockquote::before {
+  content: "“";
+  display: block;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  line-height: 0.55;
+  color: var(--dorado);
+  margin-bottom: 1.1rem;
+}
+
+.testimonio-autor {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.testimonio-autor img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--dorado);
+}
+
+.testimonio-autor strong {
+  color: var(--negro);
+  font-size: 0.95rem;
+}
+
+/* ---------- Contacto (fin de la cinta) ---------- */
+
+.contacto {
+  position: relative;
+  color: var(--gris-claro);
+  background: var(--negro);
+  overflow: hidden;
+}
+
+.contacto-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+}
+
+.contacto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.88));
+}
+
+.contacto .contenedor {
+  position: relative;
+}
+
+.contacto h2 {
+  color: var(--papel);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+.contacto-lista {
+  display: grid;
+  gap: 1.35rem;
+  margin: 2.6rem 0 2.2rem;
+  max-width: 540px;
+}
+
+.contacto-item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--linea-oscura);
+}
+
+.contacto-item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--dorado);
+}
+
+.contacto-item span {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--papel);
+}
+
+.contacto-item small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 0.15rem;
+}
+
+.social {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--linea-oscura);
+  border-radius: 50%;
+  color: var(--gris-claro);
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.social a:hover {
+  color: var(--negro);
+  background: var(--dorado);
+  border-color: var(--dorado);
+  transform: translateY(-3px);
+}
+
+.social svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---------- Footer ---------- */
+
+/* Footer como créditos finales de una película */
+.site-footer {
+  background: var(--negro);
+  border-top: 1px solid var(--linea-oscura);
+  color: var(--gris);
+  padding: 4.5rem 0 3rem;
+  text-align: center;
+}
+
+.creditos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+.credito-linea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  margin: 0;
+  max-width: none;
+}
+
+.credito-rol {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.credito-nombre {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+
+.firma {
+  width: 108px;
+  height: auto;
+  margin: 0 auto 1.4rem;
+  opacity: 0.9;
+}
+
+.copyright {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--gris);
+  margin: 0;
+  max-width: none;
+}
+
+/* ============================================================
+   Página Emprender a Tiempo — ficha de película
+   ============================================================ */
+
+.peli-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 85% 50% at 50% 0%, rgba(226, 178, 29, 0.13), transparent 60%),
+    var(--negro);
+  color: var(--papel);
+  text-align: center;
+  padding-block: clamp(5rem, 11vh, 8rem) clamp(4rem, 9vh, 6.5rem);
+  overflow: hidden;
+}
+
+.mono-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin: 0 auto 1.6rem;
+  max-width: none;
+}
+
+.mono-genero {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gris-claro);
+  margin: 0 auto 1.2rem;
+  max-width: none;
+}
+
+.peli-titulo {
+  font-size: clamp(3.4rem, 11vw, 9rem);
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  color: var(--dorado);
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+
+.peli-tagline {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  color: var(--gris-claro);
+  margin: 0 auto 2.2rem;
+  max-width: 44ch;
+}
+
+.peli-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin: 0 auto;
+  max-width: none;
+}
+
+.peli-estado {
+  color: var(--dorado);
+}
+
+.peli-estado::before {
+  content: "●";
+  color: var(--rec);
+  margin-right: 0.5em;
+  font-size: 0.8em;
+  animation: rec-pulso 1.6s ease-in-out infinite;
+}
+
+/* El recorrido: índice de paradas tipo programa de festival */
+.recorrido-intro {
+  color: var(--gris-claro);
+}
+
+.recorrido-lista {
+  list-style: none;
+  margin: 2.6rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--linea-oscura);
+  max-width: 900px;
+}
+
+.recorrido-parada {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  align-items: baseline;
+  gap: 1.4rem;
+  padding: 1.35rem 0.4rem;
+  border-bottom: 1px solid var(--linea-oscura);
+  transition: background 200ms ease, padding-left 250ms ease;
+}
+
+.recorrido-parada:hover {
+  background: rgba(226, 178, 29, 0.05);
+  padding-left: 1rem;
+}
+
+.recorrido-nro {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--dorado);
+  letter-spacing: 0.1em;
+}
+
+.recorrido-lugar {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--papel);
+  line-height: 1;
+}
+
+.recorrido-detalle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .recorrido-parada {
+    grid-template-columns: 2.4rem 1fr;
+  }
+
+  .recorrido-detalle {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* Cita editorial en primera persona */
+.cita {
+  margin: 0;
+  padding-left: 1.6rem;
+  border-left: 3px solid var(--dorado);
+}
+
+.cita p {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: var(--gris-claro);
+}
+
+.cita p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.7rem;
+  padding-top: 0.35rem;
+  color: var(--dorado);
+}
+
+/* ---------- Utilidades ---------- */
+
+.mt-cta {
+  margin-top: 2.9rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-pista,
+  .visor-rec {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
